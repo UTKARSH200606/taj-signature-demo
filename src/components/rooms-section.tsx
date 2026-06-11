@@ -8,40 +8,78 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Badge } from '@/components/ui/badge'
-import { Users, Bed, Tv, Wind, Volume2, Laptop, Star, CheckCircle2, Phone, MessageCircle } from 'lucide-react'
+import { Users, Bed, Tv, Wind, Snowflake, Fan, Wifi, CheckCircle2, Phone, MessageCircle } from 'lucide-react'
 
 const rooms = [
   {
-    id: 'deluxe',
-    name: 'Deluxe Room',
-    size: '11 sq m',
-    maxGuests: 3,
-    bedType: 'Double Bed',
-    image: '/images/deluxe-room.png',
+    id: 'single',
+    name: 'Single Room',
+    bedType: 'Single Bed',
+    maxGuests: 2,
+    image: '/images/single-room.png',
     features: [
-      { icon: Wind, label: 'Air Conditioned' },
-      { icon: Volume2, label: 'Soundproofed' },
-      { icon: Laptop, label: 'Laptop Workspace' },
-      { icon: Tv, label: '32" Smart TV' },
+      { icon: Bed, label: 'Single Bed' },
+      { icon: Wifi, label: 'Free Wi-Fi' },
+      { icon: Tv, label: 'Smart TV' },
+      { icon: Users, label: 'Up to 2 Guests' },
     ],
-    highlights: ['AC', 'Soundproofed', 'Laptop workspace', '32" Smart TV'],
-    badge: 'Popular',
+    variants: [
+      {
+        id: 'single-ac',
+        name: 'Single Room — AC',
+        badge: 'AC',
+        badgeColor: 'bg-sky-600 text-white',
+        variantFeatures: [
+          { icon: Snowflake, label: 'Air Conditioned' },
+          { icon: Wind, label: 'Soundproofed' },
+        ],
+      },
+      {
+        id: 'single-non-ac',
+        name: 'Single Room — Non-AC',
+        badge: 'Non-AC',
+        badgeColor: 'bg-gray-600 text-white',
+        variantFeatures: [
+          { icon: Fan, label: 'Ceiling Fan' },
+          { icon: Wind, label: 'Natural Ventilation' },
+        ],
+      },
+    ],
   },
   {
-    id: 'luxury',
-    name: 'Luxury Room',
-    size: '11 sq m',
-    maxGuests: 5,
-    bedType: '1 King Bed',
-    image: '/images/luxury-room.png',
+    id: 'double',
+    name: 'Double Room',
+    bedType: 'Double Bed',
+    maxGuests: 3,
+    image: '/images/double-room.png',
     features: [
-      { icon: Bed, label: 'King Bed' },
-      { icon: Star, label: 'Premium Amenities' },
-      { icon: Users, label: 'Up to 5 Guests' },
-      { icon: Wind, label: 'Air Conditioned' },
+      { icon: Bed, label: 'Double Bed' },
+      { icon: Wifi, label: 'Free Wi-Fi' },
+      { icon: Tv, label: 'Smart TV' },
+      { icon: Users, label: 'Up to 3 Guests' },
     ],
-    highlights: ['King bed', 'Premium amenities', 'Up to 5 guests', 'Luxury bath'],
-    badge: 'Premium',
+    variants: [
+      {
+        id: 'double-ac',
+        name: 'Double Room — AC',
+        badge: 'AC',
+        badgeColor: 'bg-sky-600 text-white',
+        variantFeatures: [
+          { icon: Snowflake, label: 'Air Conditioned' },
+          { icon: Wind, label: 'Soundproofed' },
+        ],
+      },
+      {
+        id: 'double-non-ac',
+        name: 'Double Room — Non-AC',
+        badge: 'Non-AC',
+        badgeColor: 'bg-gray-600 text-white',
+        variantFeatures: [
+          { icon: Fan, label: 'Ceiling Fan' },
+          { icon: Wind, label: 'Natural Ventilation' },
+        ],
+      },
+    ],
   },
 ]
 
@@ -66,7 +104,6 @@ export function RoomsSection() {
         setShowConfirmation(true)
       }
     } catch {
-      // Still show confirmation for demo purposes
       setShowConfirmation(true)
     } finally {
       setIsSubmitting(false)
@@ -88,10 +125,10 @@ export function RoomsSection() {
             66 Elegantly Designed Rooms
           </Badge>
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-            Rooms & <span className="text-amber-600">Suites</span>
+            Rooms & <span className="text-amber-600">Accommodation</span>
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto text-lg">
-            Choose from our carefully curated room categories, each designed for comfort, style, and a restful night&apos;s sleep.
+            Choose from our comfortable room categories, available in both AC and Non-AC variants to suit every preference and budget.
           </p>
         </motion.div>
 
@@ -112,32 +149,45 @@ export function RoomsSection() {
                     alt={`${room.name} at Hotel Taj Signature`}
                     className="w-full h-56 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-4 right-4">
-                    <Badge className="bg-amber-600 text-white shadow-lg">
-                      {room.badge}
-                    </Badge>
+                  {/* AC / Non-AC badges */}
+                  <div className="absolute top-4 right-4 flex gap-2">
+                    {room.variants.map((v) => (
+                      <Badge key={v.id} className={`${v.badgeColor} shadow-lg`}>
+                        {v.badge}
+                      </Badge>
+                    ))}
                   </div>
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
                     <h3 className="text-xl font-bold text-white">{room.name}</h3>
-                    <p className="text-white/80 text-sm">{room.size} &bull; {room.bedType}</p>
+                    <p className="text-white/80 text-sm">{room.bedType} &bull; Up to {room.maxGuests} guests</p>
                   </div>
                 </div>
                 <CardContent className="p-5">
-                  <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
-                    <div className="flex items-center gap-1.5">
-                      <Users className="h-4 w-4 text-amber-600" />
-                      <span>Up to {room.maxGuests} guests</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <Bed className="h-4 w-4 text-amber-600" />
-                      <span>{room.bedType}</span>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2.5">
+                  {/* Common features */}
+                  <div className="grid grid-cols-2 gap-2.5 mb-4">
                     {room.features.map((feature) => (
                       <div key={feature.label} className="flex items-center gap-2 text-sm text-gray-600">
                         <feature.icon className="h-3.5 w-3.5 text-amber-500 shrink-0" />
                         <span>{feature.label}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* AC / Non-AC variant details */}
+                  <div className="border-t border-gray-100 pt-4 space-y-3">
+                    {room.variants.map((v) => (
+                      <div key={v.id} className="flex items-start gap-3 rounded-lg bg-gray-50 p-3">
+                        <Badge variant="outline" className={`${v.id.includes('-ac') && !v.id.includes('non') ? 'border-sky-300 text-sky-700 bg-sky-50' : 'border-gray-300 text-gray-600 bg-gray-100'} text-xs shrink-0`}>
+                          {v.badge}
+                        </Badge>
+                        <div className="flex flex-wrap gap-x-4 gap-y-1">
+                          {v.variantFeatures.map((vf) => (
+                            <div key={vf.label} className="flex items-center gap-1.5 text-sm text-gray-600">
+                              <vf.icon className="h-3.5 w-3.5 text-amber-500 shrink-0" />
+                              <span>{vf.label}</span>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -146,7 +196,7 @@ export function RoomsSection() {
                   <Button
                     className="w-full bg-amber-600 hover:bg-amber-700 text-white rounded-full"
                     onClick={() => {
-                      setRoomType(room.id)
+                      setRoomType(room.variants[0].id)
                       document.getElementById('booking-form')?.scrollIntoView({ behavior: 'smooth' })
                     }}
                   >
@@ -239,8 +289,10 @@ export function RoomsSection() {
                           <SelectValue placeholder="Select room type" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="deluxe">Deluxe Room (Up to 3 guests)</SelectItem>
-                          <SelectItem value="luxury">Luxury Room (Up to 5 guests)</SelectItem>
+                          <SelectItem value="single-ac">Single Room — AC (Up to 2 guests)</SelectItem>
+                          <SelectItem value="single-non-ac">Single Room — Non-AC (Up to 2 guests)</SelectItem>
+                          <SelectItem value="double-ac">Double Room — AC (Up to 3 guests)</SelectItem>
+                          <SelectItem value="double-non-ac">Double Room — Non-AC (Up to 3 guests)</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -254,8 +306,6 @@ export function RoomsSection() {
                           <SelectItem value="1">1 Guest</SelectItem>
                           <SelectItem value="2">2 Guests</SelectItem>
                           <SelectItem value="3">3 Guests</SelectItem>
-                          <SelectItem value="4">4 Guests</SelectItem>
-                          <SelectItem value="5">5 Guests</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>

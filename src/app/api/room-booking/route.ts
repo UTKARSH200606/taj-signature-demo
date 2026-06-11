@@ -1,5 +1,21 @@
 import { NextResponse } from 'next/server'
 
+const validRoomTypes = ['single-ac', 'single-non-ac', 'double-ac', 'double-non-ac']
+
+const roomLabels: Record<string, string> = {
+  'single-ac': 'Single Room — AC',
+  'single-non-ac': 'Single Room — Non-AC',
+  'double-ac': 'Double Room — AC',
+  'double-non-ac': 'Double Room — Non-AC',
+}
+
+const roomMaxGuests: Record<string, number> = {
+  'single-ac': 2,
+  'single-non-ac': 2,
+  'double-ac': 3,
+  'double-non-ac': 3,
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json()
@@ -34,7 +50,7 @@ export async function POST(request: Request) {
     }
 
     // Validate room type
-    if (!['deluxe', 'luxury'].includes(roomType)) {
+    if (!validRoomTypes.includes(roomType)) {
       return NextResponse.json(
         { error: 'Invalid room type' },
         { status: 400 }
@@ -43,10 +59,10 @@ export async function POST(request: Request) {
 
     // Validate guest count
     const guestCount = parseInt(guests)
-    const maxGuests = roomType === 'deluxe' ? 3 : 5
+    const maxGuests = roomMaxGuests[roomType]
     if (guestCount < 1 || guestCount > maxGuests) {
       return NextResponse.json(
-        { error: `${roomType === 'deluxe' ? 'Deluxe' : 'Luxury'} room accommodates up to ${maxGuests} guests` },
+        { error: `${roomLabels[roomType]} accommodates up to ${maxGuests} guests` },
         { status: 400 }
       )
     }
@@ -61,7 +77,7 @@ export async function POST(request: Request) {
       details: {
         checkIn,
         checkOut,
-        roomType,
+        roomType: roomLabels[roomType],
         guests: guestCount,
         nights: Math.ceil((checkOutDate.getTime() - checkInDate.getTime()) / (1000 * 60 * 60 * 24)),
       },
