@@ -60,7 +60,7 @@ export function HeroSection() {
           <Button
             size="lg"
             variant="outline"
-            className="border-2 border-white/50 text-white hover:bg-white/15 px-8 py-6 text-lg rounded-full backdrop-blur-sm transition-all hover:scale-105"
+            className="border-2 border-white/70 bg-white/10 text-white hover:bg-white/20 hover:border-white px-8 py-6 text-lg rounded-full backdrop-blur-sm transition-all hover:scale-105"
             onClick={() => handleScroll('#banquet')}
           >
             Plan Your Event
