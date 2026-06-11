@@ -76,7 +76,7 @@ export function FooterSection() {
                 <Phone className="h-4 w-4 text-amber-400 group-hover:text-white" />
               </a>
               <a
-                href="mailto:info@hoteltajsignature.com"
+                href="mailto:vedantv551@gmail.com"
                 className="w-10 h-10 rounded-full bg-amber-600/20 flex items-center justify-center hover:bg-amber-600 transition-colors group"
                 aria-label="Email us"
               >
@@ -137,8 +137,8 @@ export function FooterSection() {
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="h-4 w-4 text-amber-400 shrink-0" />
-                <a href="mailto:info@hoteltajsignature.com" className="text-gray-400 hover:text-amber-400 text-sm transition-colors">
-                  info@hoteltajsignature.com
+                <a href="mailto:vedantv551@gmail.com" className="text-gray-400 hover:text-amber-400 text-sm transition-colors">
+                  vedantv551@gmail.com
                 </a>
               </div>
             </div>
