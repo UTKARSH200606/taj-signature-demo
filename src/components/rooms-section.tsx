@@ -130,7 +130,7 @@ export function RoomsSection() {
           className="text-center mb-14"
         >
           <Badge variant="secondary" className="mb-3 bg-amber-100 text-amber-800 hover:bg-amber-100">
-            66 Elegantly Designed Rooms
+            30 Elegantly Designed Rooms
           </Badge>
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
             Rooms & <span className="text-amber-600">Accommodation</span>

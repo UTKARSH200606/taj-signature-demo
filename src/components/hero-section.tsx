@@ -75,7 +75,7 @@ export function HeroSection() {
           </div>
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-amber-400" />
-            <span>66 Elegant Rooms</span>
+            <span>30 Elegant Rooms</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-amber-400" />

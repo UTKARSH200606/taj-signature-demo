@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Hotel Taj Signature | Luxury Boutique Hotel in Agra",
-  description: "Experience luxury and comfort at Hotel Taj Signature, Agra. Just 10 minutes from the Taj Mahal. 66 elegantly designed rooms, grand banquet hall for weddings & events. Book now!",
+  description: "Experience luxury and comfort at Hotel Taj Signature, Agra. Just 10 minutes from the Taj Mahal. 30 elegantly designed rooms, grand banquet hall for weddings & events. Book now!",
   keywords: ["Hotel Taj Signature", "Agra hotel", "Taj Mahal hotel", "boutique hotel Agra", "banquet hall Agra", "wedding venue Agra", "luxury hotel India"],
   authors: [{ name: "Hotel Taj Signature" }],
   icons: {
@@ -23,14 +23,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Hotel Taj Signature | Luxury Boutique Hotel in Agra",
-    description: "Just 10 minutes from the Taj Mahal. 66 rooms, grand banquet hall for weddings & events.",
+    description: "Just 10 minutes from the Taj Mahal. 30 rooms, grand banquet hall for weddings & events.",
     siteName: "Hotel Taj Signature",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Hotel Taj Signature | Luxury Boutique Hotel in Agra",
-    description: "Just 10 minutes from the Taj Mahal. 66 rooms, grand banquet hall for weddings & events.",
+    description: "Just 10 minutes from the Taj Mahal. 30 rooms, grand banquet hall for weddings & events.",
   },
 };
 
