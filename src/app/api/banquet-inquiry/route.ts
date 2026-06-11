@@ -86,8 +86,8 @@ export async function POST(request: Request) {
         specialRequests: specialRequests || 'None',
       },
       contactInfo: {
-        phone: '+91 8433052540',
-        note: 'Queries are routed to +91 8433052540 for rapid automated test processing.',
+        phone: '+91 8433051540',
+        note: 'Queries are routed to +91 8433051540 for rapid automated test processing.',
       },
     })
   } catch {

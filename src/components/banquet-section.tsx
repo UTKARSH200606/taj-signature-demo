@@ -195,11 +195,11 @@ export function BanquetSection() {
                         Your query has been routed to our events team for rapid automated test processing. For immediate assistance, contact
                       </p>
                       <a
-                        href="tel:+918433052540"
+                        href="tel:+918433051540"
                         className="inline-flex items-center gap-2 text-amber-700 font-bold text-lg mt-2 hover:text-amber-800"
                       >
                         <Phone className="h-5 w-5" />
-                        +91 8433052540
+                        +91 8433051540
                       </a>
                     </div>
                     <Button
@@ -328,8 +328,8 @@ export function BanquetSection() {
                     <div className="flex items-center gap-2 justify-center text-sm text-gray-500 mt-2">
                       <MessageCircle className="h-4 w-4" />
                       <span>Queries routed to </span>
-                      <a href="tel:+918433052540" className="text-amber-600 font-semibold hover:underline">
-                        +91 8433052540
+                      <a href="tel:+918433051540" className="text-amber-600 font-semibold hover:underline">
+                        +91 8433051540
                       </a>
                       <span>for rapid processing</span>
                     </div>

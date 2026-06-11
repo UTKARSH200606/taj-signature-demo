@@ -72,7 +72,7 @@ export function Navbar() {
           {/* Mobile Nav */}
           <div className="flex items-center gap-2 md:hidden">
             <a
-              href="tel:+918433052540"
+              href="tel:+918433051540"
               className={`p-2 rounded-full transition-colors ${scrolled ? 'text-amber-700' : 'text-white'}`}
             >
               <Phone className="h-5 w-5" />

@@ -36,14 +36,14 @@ export function FooterSection() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <a
-              href="tel:+918433052540"
+              href="tel:+918433051540"
               className="inline-flex items-center gap-2 bg-white text-amber-700 px-6 py-3 rounded-full font-semibold hover:bg-amber-50 transition-colors shadow-lg"
             >
               <Phone className="h-5 w-5" />
-              +91 8433052540
+              +91 8433051540
             </a>
             <a
-              href="https://wa.me/918433052540"
+              href="https://wa.me/918433051540"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-green-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-green-700 transition-colors shadow-lg"
@@ -69,7 +69,7 @@ export function FooterSection() {
             </p>
             <div className="flex items-center gap-3">
               <a
-                href="tel:+918433052540"
+                href="tel:+918433051540"
                 className="w-10 h-10 rounded-full bg-amber-600/20 flex items-center justify-center hover:bg-amber-600 transition-colors group"
                 aria-label="Call us"
               >
@@ -131,8 +131,8 @@ export function FooterSection() {
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="h-4 w-4 text-amber-400 shrink-0" />
-                <a href="tel:+918433052540" className="text-amber-400 font-semibold hover:text-amber-300 text-sm">
-                  +91 8433052540
+                <a href="tel:+918433051540" className="text-amber-400 font-semibold hover:text-amber-300 text-sm">
+                  +91 8433051540
                 </a>
               </div>
               <div className="flex items-center gap-3">

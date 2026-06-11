@@ -82,7 +82,7 @@ export async function POST(request: Request) {
         nights: Math.ceil((checkOutDate.getTime() - checkInDate.getTime()) / (1000 * 60 * 60 * 24)),
       },
       contactInfo: {
-        phone: '+91 8433052540',
+        phone: '+91 8433051540',
         note: 'For instant test booking verification, call or WhatsApp our developer testing line.',
       },
     })
