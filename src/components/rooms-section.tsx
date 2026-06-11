@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Badge } from '@/components/ui/badge'
-import { Users, Bed, Tv, Wind, Snowflake, Fan, Wifi, CheckCircle2, Phone, MessageCircle } from 'lucide-react'
+import { Users, Bed, Tv, Wind, Snowflake, Fan, Wifi, CheckCircle2, Phone, MessageCircle, AlertTriangle } from 'lucide-react'
 
 const rooms = [
   {
@@ -29,6 +29,8 @@ const rooms = [
         name: 'Single Room — AC',
         badge: 'AC',
         badgeColor: 'bg-sky-600 text-white',
+        regularPrice: 2000,
+        seasonPrice: 3000,
         variantFeatures: [
           { icon: Snowflake, label: 'Air Conditioned' },
           { icon: Wind, label: 'Soundproofed' },
@@ -39,6 +41,8 @@ const rooms = [
         name: 'Single Room — Non-AC',
         badge: 'Non-AC',
         badgeColor: 'bg-gray-600 text-white',
+        regularPrice: 1500,
+        seasonPrice: 2500,
         variantFeatures: [
           { icon: Fan, label: 'Ceiling Fan' },
           { icon: Wind, label: 'Natural Ventilation' },
@@ -64,6 +68,8 @@ const rooms = [
         name: 'Double Room — AC',
         badge: 'AC',
         badgeColor: 'bg-sky-600 text-white',
+        regularPrice: 2000,
+        seasonPrice: 3000,
         variantFeatures: [
           { icon: Snowflake, label: 'Air Conditioned' },
           { icon: Wind, label: 'Soundproofed' },
@@ -74,6 +80,8 @@ const rooms = [
         name: 'Double Room — Non-AC',
         badge: 'Non-AC',
         badgeColor: 'bg-gray-600 text-white',
+        regularPrice: 1500,
+        seasonPrice: 2500,
         variantFeatures: [
           { icon: Fan, label: 'Ceiling Fan' },
           { icon: Wind, label: 'Natural Ventilation' },
@@ -173,23 +181,37 @@ export function RoomsSection() {
                     ))}
                   </div>
 
-                  {/* AC / Non-AC variant details */}
+                  {/* AC / Non-AC variant details with pricing */}
                   <div className="border-t border-gray-100 pt-4 space-y-3">
                     {room.variants.map((v) => (
-                      <div key={v.id} className="flex items-start gap-3 rounded-lg bg-gray-50 p-3">
-                        <Badge variant="outline" className={`${v.id.includes('-ac') && !v.id.includes('non') ? 'border-sky-300 text-sky-700 bg-sky-50' : 'border-gray-300 text-gray-600 bg-gray-100'} text-xs shrink-0`}>
-                          {v.badge}
-                        </Badge>
-                        <div className="flex flex-wrap gap-x-4 gap-y-1">
-                          {v.variantFeatures.map((vf) => (
-                            <div key={vf.label} className="flex items-center gap-1.5 text-sm text-gray-600">
-                              <vf.icon className="h-3.5 w-3.5 text-amber-500 shrink-0" />
-                              <span>{vf.label}</span>
-                            </div>
-                          ))}
+                      <div key={v.id} className="flex items-start justify-between gap-3 rounded-lg bg-gray-50 p-3">
+                        <div className="flex items-start gap-3">
+                          <Badge variant="outline" className={`${v.id.includes('-ac') && !v.id.includes('non') ? 'border-sky-300 text-sky-700 bg-sky-50' : 'border-gray-300 text-gray-600 bg-gray-100'} text-xs shrink-0`}>
+                            {v.badge}
+                          </Badge>
+                          <div className="flex flex-wrap gap-x-4 gap-y-1">
+                            {v.variantFeatures.map((vf) => (
+                              <div key={vf.label} className="flex items-center gap-1.5 text-sm text-gray-600">
+                                <vf.icon className="h-3.5 w-3.5 text-amber-500 shrink-0" />
+                                <span>{vf.label}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                        <div className="text-right shrink-0 pl-2">
+                          <p className="text-lg font-bold text-gray-900">&#8377;{v.regularPrice.toLocaleString('en-IN')}</p>
+                          <p className="text-xs text-gray-500">/night</p>
                         </div>
                       </div>
                     ))}
+                  </div>
+
+                  {/* Seasonal pricing note */}
+                  <div className="mt-4 flex items-start gap-2 rounded-lg bg-amber-50 border border-amber-200 p-3">
+                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                    <div className="text-xs text-amber-800 leading-relaxed">
+                      <span className="font-semibold">Seasonal Pricing:</span> These prices change depending on the season. During <span className="font-semibold">Shaadi Season</span>, Non-AC rooms are <span className="font-bold">&#8377;2,500/night</span> and AC rooms are <span className="font-bold">&#8377;3,000/night</span>.
+                    </div>
                   </div>
                 </CardContent>
                 <CardFooter className="px-5 pb-5 pt-0">
