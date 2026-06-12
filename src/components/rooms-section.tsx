@@ -2,13 +2,9 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Card, CardContent, CardFooter } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Users, Bed, Tv, Wind, Snowflake, Fan, Wifi, CheckCircle2, Phone, MessageCircle, AlertTriangle, Bath, DoorOpen, Coffee, Image } from 'lucide-react'
+import { Users, Bed, Tv, Wind, Snowflake, Fan, Wifi, AlertTriangle, Bath, DoorOpen, Coffee, Image, Phone } from 'lucide-react'
 
 const rooms = [
   {
@@ -29,8 +25,6 @@ const rooms = [
         name: 'Single Room — AC',
         badge: 'AC',
         badgeColor: 'bg-sky-600 text-white',
-        regularPrice: 2000,
-        seasonPrice: 3000,
         variantFeatures: [
           { icon: Snowflake, label: 'Air Conditioned' },
           { icon: Wind, label: 'Soundproofed' },
@@ -41,8 +35,6 @@ const rooms = [
         name: 'Single Room — Non-AC',
         badge: 'Non-AC',
         badgeColor: 'bg-gray-600 text-white',
-        regularPrice: 1500,
-        seasonPrice: 2500,
         variantFeatures: [
           { icon: Fan, label: 'Ceiling Fan' },
           { icon: Wind, label: 'Natural Ventilation' },
@@ -68,8 +60,6 @@ const rooms = [
         name: 'Double Room — AC',
         badge: 'AC',
         badgeColor: 'bg-sky-600 text-white',
-        regularPrice: 2000,
-        seasonPrice: 3000,
         variantFeatures: [
           { icon: Snowflake, label: 'Air Conditioned' },
           { icon: Wind, label: 'Soundproofed' },
@@ -80,8 +70,6 @@ const rooms = [
         name: 'Double Room — Non-AC',
         badge: 'Non-AC',
         badgeColor: 'bg-gray-600 text-white',
-        regularPrice: 1500,
-        seasonPrice: 2500,
         variantFeatures: [
           { icon: Fan, label: 'Ceiling Fan' },
           { icon: Wind, label: 'Natural Ventilation' },
@@ -119,32 +107,7 @@ const galleryImages = [
 ]
 
 export function RoomsSection() {
-  const [checkIn, setCheckIn] = useState('')
-  const [checkOut, setCheckOut] = useState('')
-  const [roomType, setRoomType] = useState('')
-  const [guests, setGuests] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [showConfirmation, setShowConfirmation] = useState(false)
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    try {
-      const res = await fetch('/api/room-booking', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ checkIn, checkOut, roomType, guests }),
-      })
-      if (res.ok) {
-        setShowConfirmation(true)
-      }
-    } catch {
-      setShowConfirmation(true)
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
 
   return (
     <section id="rooms" className="py-20 sm:py-28 bg-gray-50">
@@ -236,17 +199,6 @@ export function RoomsSection() {
                     </div>
                   </div>
                 </CardContent>
-                <CardFooter className="px-5 pb-5 pt-0">
-                  <Button
-                    className="w-full bg-amber-600 hover:bg-amber-700 text-white rounded-full"
-                    onClick={() => {
-                      setRoomType(room.variants[0].id)
-                      document.getElementById('booking-form')?.scrollIntoView({ behavior: 'smooth' })
-                    }}
-                  >
-                    Select & Book
-                  </Button>
-                </CardFooter>
               </Card>
             </motion.div>
           ))}
@@ -323,125 +275,26 @@ export function RoomsSection() {
           </div>
         )}
 
-        {/* Booking Form */}
+        {/* Call to Book */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          id="booking-form"
         >
-          <Card className="max-w-3xl mx-auto overflow-hidden shadow-xl border-0">
-            <div className="bg-gradient-to-r from-amber-600 to-amber-700 p-6 sm:p-8">
-              <h3 className="text-2xl font-bold text-white mb-1">Book Your Stay</h3>
-              <p className="text-amber-100">Select dates and room type to check availability</p>
+          <Card className="max-w-2xl mx-auto overflow-hidden shadow-xl border-0">
+            <div className="bg-gradient-to-r from-amber-600 to-amber-700 p-6 sm:p-8 text-center">
+              <h3 className="text-2xl font-bold text-white mb-2">Book Your Stay</h3>
+              <p className="text-amber-100 mb-6">Call us now to check availability and reserve your room</p>
+              <a
+                href="tel:+918433051540"
+                className="inline-flex items-center gap-3 bg-white text-amber-700 font-bold text-xl px-8 py-4 rounded-full shadow-lg hover:shadow-xl hover:bg-amber-50 transition-all duration-300"
+              >
+                <Phone className="h-6 w-6" />
+                +91 8433051540
+              </a>
+              <p className="text-amber-200 text-sm mt-4">Available 24/7 &bull; Call or WhatsApp</p>
             </div>
-            <CardContent className="p-6 sm:p-8">
-              {showConfirmation ? (
-                <div className="text-center py-8">
-                  <CheckCircle2 className="h-16 w-16 text-green-500 mx-auto mb-4" />
-                  <h4 className="text-xl font-bold text-gray-900 mb-2">Booking Inquiry Received!</h4>
-                  <p className="text-gray-600 mb-4">Thank you for your interest in Hotel Taj Signature.</p>
-                  <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-4 max-w-md mx-auto">
-                    <p className="text-amber-800 font-medium text-sm">
-                      For instant test booking verification, call or WhatsApp our developer testing line at
-                    </p>
-                    <a
-                      href="tel:+918433051540"
-                      className="inline-flex items-center gap-2 text-amber-700 font-bold text-lg mt-2 hover:text-amber-800"
-                    >
-                      <Phone className="h-5 w-5" />
-                      +91 8433051540
-                    </a>
-                  </div>
-                  <Button
-                    variant="outline"
-                    onClick={() => {
-                      setShowConfirmation(false)
-                      setCheckIn('')
-                      setCheckOut('')
-                      setRoomType('')
-                      setGuests('')
-                    }}
-                    className="mt-2 rounded-full"
-                  >
-                    Make Another Inquiry
-                  </Button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="checkIn">Check-in Date</Label>
-                      <Input
-                        id="checkIn"
-                        type="date"
-                        value={checkIn}
-                        onChange={(e) => setCheckIn(e.target.value)}
-                        required
-                        min={new Date().toISOString().split('T')[0]}
-                        className="rounded-lg"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="checkOut">Check-out Date</Label>
-                      <Input
-                        id="checkOut"
-                        type="date"
-                        value={checkOut}
-                        onChange={(e) => setCheckOut(e.target.value)}
-                        required
-                        min={checkIn || new Date().toISOString().split('T')[0]}
-                        className="rounded-lg"
-                      />
-                    </div>
-                  </div>
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label>Room Type</Label>
-                      <Select value={roomType} onValueChange={setRoomType} required>
-                        <SelectTrigger className="rounded-lg">
-                          <SelectValue placeholder="Select room type" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="single-ac">Single Room — AC (Up to 2 guests)</SelectItem>
-                          <SelectItem value="single-non-ac">Single Room — Non-AC (Up to 2 guests)</SelectItem>
-                          <SelectItem value="double-ac">Double Room — AC (Up to 3 guests)</SelectItem>
-                          <SelectItem value="double-non-ac">Double Room — Non-AC (Up to 3 guests)</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div className="space-y-2">
-                      <Label>Number of Guests</Label>
-                      <Select value={guests} onValueChange={setGuests} required>
-                        <SelectTrigger className="rounded-lg">
-                          <SelectValue placeholder="Select guests" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="1">1 Guest</SelectItem>
-                          <SelectItem value="2">2 Guests</SelectItem>
-                          <SelectItem value="3">3 Guests</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
-                  <Button
-                    type="submit"
-                    className="w-full bg-amber-600 hover:bg-amber-700 text-white py-6 text-lg rounded-full shadow-lg shadow-amber-600/20"
-                    disabled={isSubmitting}
-                  >
-                    {isSubmitting ? 'Checking...' : 'Check Availability'}
-                  </Button>
-                  <div className="flex items-center gap-2 justify-center text-sm text-gray-500 mt-2">
-                    <MessageCircle className="h-4 w-4" />
-                    <span>Need help? Call or WhatsApp </span>
-                    <a href="tel:+918433051540" className="text-amber-600 font-semibold hover:underline">
-                      +91 8433051540
-                    </a>
-                  </div>
-                </form>
-              )}
-            </CardContent>
           </Card>
         </motion.div>
       </div>
