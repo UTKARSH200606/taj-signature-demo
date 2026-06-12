@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Badge } from '@/components/ui/badge'
-import { Users, Bed, Tv, Wind, Snowflake, Fan, Wifi, CheckCircle2, Phone, MessageCircle, AlertTriangle } from 'lucide-react'
+import { Users, Bed, Tv, Wind, Snowflake, Fan, Wifi, CheckCircle2, Phone, MessageCircle, AlertTriangle, Bath, DoorOpen, Coffee, Image } from 'lucide-react'
 
 const rooms = [
   {
@@ -91,6 +91,33 @@ const rooms = [
   },
 ]
 
+const galleryImages = [
+  {
+    src: '/images/room-bathroom.png',
+    alt: 'Attached bathroom with modern fixtures',
+    label: 'Bathroom',
+    icon: Bath,
+  },
+  {
+    src: '/images/room-hall.png',
+    alt: 'Elegant hotel corridor',
+    label: 'Hallway',
+    icon: DoorOpen,
+  },
+  {
+    src: '/images/room-lobby.png',
+    alt: 'Hotel lobby and reception',
+    label: 'Lobby',
+    icon: Coffee,
+  },
+  {
+    src: '/images/room-workspace.png',
+    alt: 'In-room workspace and amenities',
+    label: 'Workspace',
+    icon: Image,
+  },
+]
+
 export function RoomsSection() {
   const [checkIn, setCheckIn] = useState('')
   const [checkOut, setCheckOut] = useState('')
@@ -98,6 +125,7 @@ export function RoomsSection() {
   const [guests, setGuests] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [showConfirmation, setShowConfirmation] = useState(false)
+  const [selectedImage, setSelectedImage] = useState<string | null>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -229,6 +257,77 @@ export function RoomsSection() {
             </motion.div>
           ))}
         </div>
+
+        {/* Gallery Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+          className="mb-16"
+        >
+          <div className="text-center mb-8">
+            <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
+              Take a <span className="text-amber-600">Closer Look</span>
+            </h3>
+            <p className="text-gray-500">Explore the finer details of our hotel spaces</p>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {galleryImages.map((img, idx) => (
+              <motion.div
+                key={img.label}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.4, delay: idx * 0.1 }}
+                viewport={{ once: true }}
+                className="group cursor-pointer"
+                onClick={() => setSelectedImage(img.src)}
+              >
+                <div className="relative overflow-hidden rounded-xl shadow-md hover:shadow-xl transition-all duration-300">
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    className="w-full h-44 sm:h-52 object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                    <div className="flex items-center gap-2 text-white">
+                      <img.icon className="h-4 w-4 text-amber-400" />
+                      <span className="text-sm font-semibold">{img.label}</span>
+                    </div>
+                  </div>
+                </div>
+                <p className="mt-2 text-sm font-medium text-gray-700 text-center group-hover:text-amber-700 transition-colors">
+                  {img.label}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Lightbox */}
+        {selectedImage && (
+          <div
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+            onClick={() => setSelectedImage(null)}
+          >
+            <div className="relative max-w-4xl w-full" onClick={(e) => e.stopPropagation()}>
+              <button
+                onClick={() => setSelectedImage(null)}
+                className="absolute -top-12 right-0 text-white/70 hover:text-white text-lg font-medium transition-colors"
+                aria-label="Close lightbox"
+              >
+                ✕ Close
+              </button>
+              <img
+                src={selectedImage}
+                alt="Gallery image enlarged"
+                className="w-full max-h-[80vh] object-contain rounded-xl shadow-2xl"
+              />
+            </div>
+          </div>
+        )}
 
         {/* Booking Form */}
         <motion.div
