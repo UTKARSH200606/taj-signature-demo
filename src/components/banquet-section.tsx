@@ -11,7 +11,8 @@ import { Badge } from '@/components/ui/badge'
 import { Textarea } from '@/components/ui/textarea'
 import {
   Lightbulb, Zap, Car, Heart, Music, Utensils,
-  CheckCircle2, Phone, MessageCircle, Users, PartyPopper, Building2, Sparkles
+  CheckCircle2, Phone, MessageCircle, Users, PartyPopper, Building2, Sparkles,
+  Crown, UtensilsCrossed, DoorOpen, Sparkle
 } from 'lucide-react'
 
 const services = [
@@ -37,6 +38,39 @@ const eventTypes = [
   { value: 'other', label: 'Other Event', icon: Sparkles },
 ]
 
+const banquetGallery = [
+  {
+    src: '/images/banquet-hall.png',
+    alt: 'Grand Banquet Hall overview',
+    label: 'Main Hall',
+    icon: Sparkle,
+  },
+  {
+    src: '/images/banquet-stage.png',
+    alt: 'Wedding stage with floral decorations',
+    label: 'Stage & Decor',
+    icon: Crown,
+  },
+  {
+    src: '/images/banquet-dining.png',
+    alt: 'Elegant dining setup with fine china',
+    label: 'Dining Setup',
+    icon: UtensilsCrossed,
+  },
+  {
+    src: '/images/banquet-bridal.png',
+    alt: 'Bridal dressing room',
+    label: 'Bridal Room',
+    icon: Heart,
+  },
+  {
+    src: '/images/banquet-entrance.png',
+    alt: 'Grand banquet entrance with welcome arch',
+    label: 'Entrance',
+    icon: DoorOpen,
+  },
+]
+
 export function BanquetSection() {
   const [eventType, setEventType] = useState('')
   const [eventDate, setEventDate] = useState('')
@@ -47,6 +81,7 @@ export function BanquetSection() {
   const [specialRequests, setSpecialRequests] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [showConfirmation, setShowConfirmation] = useState(false)
+  const [selectedImage, setSelectedImage] = useState<string | null>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -92,6 +127,94 @@ export function BanquetSection() {
           </p>
         </motion.div>
 
+        {/* Image Gallery — Top Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+          className="mb-10"
+        >
+          {/* Main featured image */}
+          <div className="relative rounded-2xl overflow-hidden shadow-lg cursor-pointer group mb-4"
+            onClick={() => setSelectedImage(banquetGallery[0].src)}
+          >
+            <img
+              src={banquetGallery[0].src}
+              alt={banquetGallery[0].alt}
+              className="w-full h-64 sm:h-80 object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+            <div className="absolute bottom-0 left-0 right-0 p-5">
+              <div className="flex items-center gap-3">
+                <div className="bg-amber-600 text-white rounded-xl px-4 py-2">
+                  <Users className="h-6 w-6" />
+                </div>
+                <div>
+                  <p className="text-white font-bold text-lg">200 - 250 Guests</p>
+                  <p className="text-white/80 text-sm">Spacious Banquet Capacity</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Thumbnail row */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {banquetGallery.slice(1).map((img, idx) => (
+              <motion.div
+                key={img.label}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.4, delay: idx * 0.1 }}
+                viewport={{ once: true }}
+                className="group cursor-pointer"
+                onClick={() => setSelectedImage(img.src)}
+              >
+                <div className="relative overflow-hidden rounded-xl shadow-md hover:shadow-lg transition-all duration-300">
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    className="w-full h-28 sm:h-36 object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute bottom-0 left-0 right-0 p-2 translate-y-1 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                    <div className="flex items-center gap-1.5 text-white">
+                      <img.icon className="h-3.5 w-3.5 text-amber-400" />
+                      <span className="text-xs font-semibold">{img.label}</span>
+                    </div>
+                  </div>
+                </div>
+                <p className="mt-1.5 text-xs font-medium text-gray-600 text-center group-hover:text-amber-700 transition-colors">
+                  {img.label}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Lightbox */}
+        {selectedImage && (
+          <div
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+            onClick={() => setSelectedImage(null)}
+          >
+            <div className="relative max-w-4xl w-full" onClick={(e) => e.stopPropagation()}>
+              <button
+                onClick={() => setSelectedImage(null)}
+                className="absolute -top-12 right-0 text-white/70 hover:text-white text-lg font-medium transition-colors"
+                aria-label="Close lightbox"
+              >
+                ✕ Close
+              </button>
+              <img
+                src={selectedImage}
+                alt="Banquet gallery image enlarged"
+                className="w-full max-h-[80vh] object-contain rounded-xl shadow-2xl"
+              />
+            </div>
+          </div>
+        )}
+
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
           {/* Left: Banquet Details */}
           <motion.div
@@ -101,27 +224,6 @@ export function BanquetSection() {
             viewport={{ once: true }}
             className="space-y-6"
           >
-            {/* Banquet Image */}
-            <div className="relative rounded-2xl overflow-hidden shadow-lg">
-              <img
-                src="/images/banquet-hall.png"
-                alt="Grand Banquet Hall at Hotel Taj Signature"
-                className="w-full h-64 sm:h-80 object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-5">
-                <div className="flex items-center gap-3">
-                  <div className="bg-amber-600 text-white rounded-xl px-4 py-2">
-                    <Users className="h-6 w-6" />
-                  </div>
-                  <div>
-                    <p className="text-white font-bold text-lg">200 - 250 Guests</p>
-                    <p className="text-white/80 text-sm">Spacious Banquet Capacity</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
             {/* Services */}
             <div>
               <h3 className="text-lg font-bold text-gray-900 mb-3">Included Services</h3>
