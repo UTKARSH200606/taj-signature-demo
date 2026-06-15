@@ -14,7 +14,7 @@ export function HeroSection() {
       {/* Background Image */}
       <div className="absolute inset-0">
         <img
-          src="/images/hero.png"
+          src="/images/hero.jpg"
           alt="Hotel Taj Signature elegant lobby"
           className="w-full h-full object-cover"
         />

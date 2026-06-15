@@ -12,7 +12,7 @@ const rooms = [
     name: 'Single Room',
     bedType: 'Single Bed',
     maxGuests: 2,
-    image: '/images/single-room.png',
+    image: '/images/singleroom.jpg',
     features: [
       { icon: Bed, label: 'Single Bed' },
       { icon: Wifi, label: 'Free Wi-Fi' },
@@ -47,7 +47,7 @@ const rooms = [
     name: 'Double Room',
     bedType: 'Double Bed',
     maxGuests: 3,
-    image: '/images/double-room.png',
+    image: '/images/doubleroom.jpg',
     features: [
       { icon: Bed, label: 'Double Bed' },
       { icon: Wifi, label: 'Free Wi-Fi' },
@@ -93,13 +93,13 @@ const galleryImages = [
     icon: DoorOpen,
   },
   {
-    src: '/images/room-lobby.png',
+    src: '/images/roomlobby.jpg',
     alt: 'Hotel lobby and reception',
     label: 'Lobby',
     icon: Coffee,
   },
   {
-    src: '/images/room-workspace.png',
+    src: '/images/roomworkspace.jpg',
     alt: 'In-room workspace and amenities',
     label: 'Workspace',
     icon: Image,

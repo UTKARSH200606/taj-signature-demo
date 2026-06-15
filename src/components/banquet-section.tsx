@@ -35,19 +35,19 @@ const eventTypes = [
 
 const banquetGallery = [
   {
-    src: '/images/banquet-hall.png',
+    src: '/images/banquethall.jpg',
     alt: 'Grand Banquet Hall overview',
     label: 'Main Hall',
     icon: Sparkle,
   },
   {
-    src: '/images/banquet-stage.png',
+    src: '/images/banquetstage.jpg',
     alt: 'Wedding stage with floral decorations',
     label: 'Stage & Decor',
     icon: Crown,
   },
   {
-    src: '/images/banquet-dining.png',
+    src: '/images/banquetdining.jpg',
     alt: 'Elegant dining setup with fine china',
     label: 'Dining Setup',
     icon: UtensilsCrossed,
@@ -59,7 +59,7 @@ const banquetGallery = [
     icon: Heart,
   },
   {
-    src: '/images/banquet-entrance.png',
+    src: '/images/banquetentrance.jpg',
     alt: 'Grand banquet entrance with welcome arch',
     label: 'Entrance',
     icon: DoorOpen,
